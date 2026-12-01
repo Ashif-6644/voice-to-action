@@ -1,0 +1,5 @@
+{
+  "name": "voice-to-action",
+  "private": true,
+  "scripts": {"dev": "python dev.py"}
+}

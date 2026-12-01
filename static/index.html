@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Turn voice notes into clear summaries and actionable checklists. Free, self-hosted AI."><title>Voice to Action · Make every word count</title><link rel="stylesheet" href="/static/style.css"><script src="/static/app.js" defer></script></head>
+<body>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<section id="welcome" class="welcome" hidden>
+ <div class="welcome-content">
+  <a class="brand" href="/" aria-label="Voice to Action home"><span class="brand-icon">v<span>•</span>a</span><span>voice to action<span class="brand-sub">LESS NOISE. MORE PROGRESS.</span></span></a>
+  <div class="hero"><span class="eyebrow"><span class="spark">✦</span> YOUR IDEAS HAVE PLACES TO BE</span><h1>Big thoughts.<br>Small voice notes.<br><em>Real progress.</em></h1><p>Turn the things you say into the things you do. Get a clear summary and a useful checklist from your next voice note.</p>
+   <div class="hero-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="hero-benefits"><span>✓ No paid AI APIs</span><span>✓ Private note history</span><span>✓ Your language</span></div>
+  </div>
+  <p class="welcome-footer">Free, open-source software. AI runs on the operator’s server.</p>
+ </div>
+ <div class="welcome-form"><div class="auth-card">
+  <div class="auth-tabs" role="tablist"><button id="signup-tab" role="tab" aria-selected="true">Create an account</button><button id="login-tab" role="tab" aria-selected="false">Sign in</button></div>
+  <span class="eyebrow">LET’S CLEAR YOUR HEAD</span><h2 id="auth-heading">A fresh start for your ideas.</h2><p class="muted" id="auth-description">Your next good idea deserves a plan.</p>
+  <form id="auth-form">
+   <label id="name-label">Your name<input id="name" name="name" autocomplete="name" maxlength="80" placeholder="How should we call you?" required></label>
+   <label>Email address<input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
+   <label>Password<input id="password" name="password" type="password" autocomplete="new-password" minlength="10" maxlength="128" placeholder="At least 10 characters" required></label>
+   <div id="registration-options"><label class="check"><input id="privacy" type="checkbox" required><span>I agree to the <button type="button" class="text-button" id="privacy-link">privacy notice</button>.</span></label><label class="check"><input id="marketing" type="checkbox"><span>Email me product news and updates. <span class="muted">Optional.</span></span></label></div>
+   <p id="auth-error" class="error" role="alert" hidden></p><button class="primary wide" type="submit" id="auth-submit">Create my free account</button>
+  </form>
+  <p class="fineprint">Your email is used for your account. No automatic marketing subscription. Email ownership is not verified in this first version.</p>
+ </div></div>
+</section>
+<div id="workspace" class="workspace" hidden>
+ <aside class="sidebar">
+  <a class="brand" href="/"><span class="brand-icon">v<span>•</span>a</span><span>voice to action<span class="brand-sub">MAKE EVERY WORD COUNT</span></span></a>
+  <span class="nav-label">YOUR WORKSPACE</span><nav><button id="nav-notes" class="nav-item active">◫ <span>My voice notes</span><span id="note-count" class="count">0</span></button><button id="nav-admin" class="nav-item" hidden>♧ <span>Registered users</span></button><button id="nav-settings" class="nav-item">⚙ <span>Account settings</span></button></nav>
+  <div class="sidebar-tip"><span>✦</span><strong>Let it out.<br>We’ll sort it out.</strong><p>Brain dumps, meeting recaps, ideas on the go. Start with your voice.</p></div>
+  <div class="profile"><span id="avatar" class="avatar">Y</span><div><strong id="profile-name"></strong><span id="profile-email"></span></div><button id="logout" class="icon-button" aria-label="Sign out" title="Sign out">⏻</button></div>
+ </aside>
+ <main>
+  <header class="topbar"><span>YOUR PERSONAL CLARITY SPACE</span><span class="free-badge">✦ Free & open source</span></header>
+  <section id="notes-view">
+   <div class="page-heading"><div><p class="eyebrow" id="greeting">GOOD TO HAVE YOU HERE</p><h1>From voice note<br>to <em>what’s next.</em></h1><p class="muted">Get the thought out. Get a plan back.</p></div><div class="heading-stamp" aria-hidden="true">A little clarity<br><span>goes a long way.</span> ✦</div></div>
+   <div class="capture-grid">
+    <section class="record-card"><div><span class="card-label">SAY IT YOUR WAY</span><h2>Something on your mind?</h2><p>Record a voice note. We’ll find the next steps.</p></div><div class="record-controls"><button id="record" class="record-button" aria-label="Start recording"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></button><div><strong id="record-label">Start recording</strong><span id="record-time">Up to 10 minutes</span></div></div><p class="card-small">Microphone access requires HTTPS or localhost.</p></section>
+    <section class="upload-card" id="dropzone"><span class="upload-icon" aria-hidden="true">↥</span><h2>Already have a voice note?</h2><p>Drop an audio file here, or choose from your device.</p><input id="audio-file" type="file" accept=".mp3,.m4a,.wav,.webm,.ogg,.oga,.opus,.mp4,.flac,.aac" hidden><button id="upload" class="secondary">Choose audio file</button><p class="fineprint">MP3, M4A, WAV, OGG & more · Max 25 MB / 10 min</p></section>
+   </div>
+   <div class="text-entry"><span>No audio handy?</span><button id="paste-toggle" class="text-button">Start with a transcript</button><span class="processing-note">Audio is removed after processing.</span></div>
+   <form id="transcript-form" class="transcript-form" hidden><label>Paste your transcript<textarea id="transcript-input" minlength="10" maxlength="16000" placeholder="Paste your meeting notes, a voice-note transcript or a stream of thoughts…" required></textarea></label><button class="primary" id="text-submit">Find my next steps</button></form>
+   <div class="section-heading"><h2>Your notes <span id="notes-total">0</span></h2><input type="search" id="search" aria-label="Search notes" placeholder="Search your notes…"></div>
+   <div class="notes-layout"><div id="notes-list" class="notes-list" aria-live="polite"></div><section id="note-detail" class="detail-panel"><div class="empty-detail"><span>✦</span><h2>A clear head starts here.</h2><p>Record or upload your first note to see its summary and next steps.</p></div></section></div>
+   <footer>AI can miss details. Check names, dates and tasks before acting.</footer>
+  </section>
+  <section id="admin-view" hidden><div class="page-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>A growing<br><em>community.</em></h1><p class="muted">Registered accounts and their communication preferences.</p></div></div><div class="admin-actions"><a class="primary button" href="/api/admin/users.csv">Export all users</a><a class="secondary button" href="/api/admin/users.csv?marketing_only=true">Export opted-in emails</a></div><p class="fineprint">Only users who opted in should receive product marketing. Emails are unverified. Notes remain private to their owners.</p><div class="table-scroll"><table><thead><tr><th>Name</th><th>Email</th><th>Product updates</th><th>Registered</th></tr></thead><tbody id="users-table"></tbody></table></div></section>
+  <section id="settings-view" hidden><div class="page-heading"><div><p class="eyebrow">YOUR PREFERENCES</p><h1>Your space.<br><em>Your choice.</em></h1></div></div><div class="settings-card"><h2>Email preferences</h2><label class="check"><input type="checkbox" id="settings-marketing"><span>I’d like product news and updates.</span></label><button id="save-preferences" class="primary">Save preference</button><hr><button id="settings-privacy" class="text-button">Read the privacy notice</button><hr><h2>Delete your account</h2><p>Remove your account and all saved notes. This cannot be undone.</p><form id="delete-account-form"><label>Confirm your password<input type="password" id="delete-password" autocomplete="current-password" required maxlength="128"></label><button class="danger" type="submit">Delete my account and notes</button></form></div></section>
+ </main>
+</div>
+<dialog id="privacy-dialog"><button id="privacy-close" class="icon-button close" aria-label="Close privacy notice">×</button><p class="eyebrow">YOUR DATA, EXPLAINED</p><h2>Privacy notice</h2><p>We store your name, email, password hash, registration date and optional product-update consent to provide your account. Email ownership is not verified in this version.</p><p>Your recordings are uploaded to this app’s operator for processing by local Whisper and Ollama models. We do not send them to a paid AI API. Temporary audio files are removed after processing; an interrupted server may leave temporary files until the operating system cleans them up.</p><p>Transcripts, summaries and checklists are stored in your private account. Administrators can export account details; the app provides no admin screen for reading your notes. The server operator has technical access to the database and is responsible for its protection.</p><p>Product marketing is optional and can be withdrawn in settings. Delete individual notes or your account from the app. Operator backups may retain earlier copies until those backups expire.</p><p>This first version does not send verification, password-reset or marketing emails. Contact your server operator for account recovery and data questions.</p></dialog>
+</body></html>
