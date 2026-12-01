@@ -1,5 +1,9 @@
 # Voice to Action
 
+**[Open the free hosted app](https://voice-to-action-free.workspace-637081.chatgpt.site)**
+
+The hosted edition uses ChatGPT sign-in, browser-based AI and private cloud-saved notes. No paid AI API is needed. First use downloads models to the visitor’s device; Chrome or Edge on a desktop is recommended. AI results need review. This repository contains the standalone Python/Ollama edition described below.
+
 **Record a thought. Get a plan.** A self-hosted AI app that turns voice notes into transcripts, summaries and action checklists, with email accounts and an admin user directory.
 
 ## What is included
@@ -14,7 +18,7 @@
 - Separate optional marketing consent, preference withdrawal and account deletion.
 - Responsive interface and Docker Compose setup. No paid API key required.
 
-**This is a working first version to run on your own computer or server. It is not already publicly hosted.** GitHub stores the source; GitHub Pages alone cannot run this Python/AI backend. Audio is processed on the app operator’s server, not in each visitor’s browser.
+**The code below is the standalone edition to run on your own computer or server; the hosted edition is linked above.** GitHub stores the source; GitHub Pages alone cannot run this Python/AI backend. Audio is processed on the app operator’s server, not in each visitor’s browser.
 
 ## Quick start with Docker (Windows, macOS or Linux)
 
